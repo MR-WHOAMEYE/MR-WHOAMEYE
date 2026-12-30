@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 88" width="100%" role="img" aria-label="Tharankeswaran — MR-WHOAMEYE">
+  <defs>
+    <linearGradient id="footLine-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E4E4E7" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#D97706" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#059669" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E4E4E7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="footClip-light"><rect x="1" y="1" width="1198" height="86" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .wave { animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+  </style>
+  <g clip-path="url(#footClip-light)">
+    <rect x="0" y="0" width="1200" height="88" fill="#FAFAFA"/>
+    <path class="wave" d="M -40 62 Q 220 26 480 56 T 1000 44 T 1260 60" fill="none" stroke="#D97706" stroke-width="1.2" opacity="0.35"/>
+    <path class="wave" d="M -40 72 Q 280 42 560 68 T 1060 56 T 1260 72" fill="none" stroke="#059669" stroke-width="1" opacity="0.28"/>
+    <rect x="140" y="18" width="920" height="1.5" fill="url(#footLine-light)"/>
+    <text x="600" y="54" text-anchor="middle" class="t-mono" font-size="14" font-weight="700" fill="#09090B" letter-spacing="2.6">THARANKESWARAN · @MR-WHOAMEYE</text>
+  </g>
+  <rect x="1" y="1" width="1198" height="86" rx="14" fill="none" stroke="#E4E4E7" stroke-width="1.5"/>
+</svg>

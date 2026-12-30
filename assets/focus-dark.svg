@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 202" width="100%" role="img" aria-label="Current Focus: AI Agents, Real-Time Web, Android, Vision and Security">
+  <style>.t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; } .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <rect x="1" y="1" width="1198" height="200" rx="16" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
+  <text x="28" y="34" class="t-mono" font-size="14" font-weight="700" fill="#FAFAFA" letter-spacing="1.8">CURRENT FOCUS</text>
+  
+      <g transform="translate(28, 54)">
+        <rect x="0" y="0" width="274" height="128" rx="12" fill="#111114" stroke="#27272A" stroke-width="1.2"/>
+        <circle cx="22" cy="27" r="4" fill="#F59E0B"/>
+        <text x="34" y="31.5" class="t-mono" font-size="12.5" font-weight="700" fill="#FAFAFA" letter-spacing="1.1">AI AGENTS</text>
+        <text x="20" y="61" class="t-mono" font-size="12.5" font-weight="600" fill="#F59E0B">LangGraph · MCP · Temporal</text>
+        <text x="20" y="90" class="t-sans" font-size="14" fill="#A1A1AA">Multi-step agent workflows and</text>
+        <text x="20" y="110" class="t-sans" font-size="14" fill="#A1A1AA">tool-use pipelines in Python.</text>
+      </g>
+      <g transform="translate(318, 54)">
+        <rect x="0" y="0" width="274" height="128" rx="12" fill="#111114" stroke="#27272A" stroke-width="1.2"/>
+        <circle cx="22" cy="27" r="4" fill="#10B981"/>
+        <text x="34" y="31.5" class="t-mono" font-size="12.5" font-weight="700" fill="#FAFAFA" letter-spacing="1.1">REAL-TIME WEB</text>
+        <text x="20" y="61" class="t-mono" font-size="12.5" font-weight="600" fill="#10B981">React · TypeScript · WebSockets</text>
+        <text x="20" y="90" class="t-sans" font-size="14" fill="#A1A1AA">Fast interactive web apps and</text>
+        <text x="20" y="110" class="t-sans" font-size="14" fill="#A1A1AA">live data dashboards.</text>
+      </g>
+      <g transform="translate(608, 54)">
+        <rect x="0" y="0" width="274" height="128" rx="12" fill="#111114" stroke="#27272A" stroke-width="1.2"/>
+        <circle cx="22" cy="27" r="4" fill="#FAFAFA"/>
+        <text x="34" y="31.5" class="t-mono" font-size="12.5" font-weight="700" fill="#FAFAFA" letter-spacing="1.1">ANDROID</text>
+        <text x="20" y="61" class="t-mono" font-size="12.5" font-weight="600" fill="#FAFAFA">Kotlin · Compose · BLE</text>
+        <text x="20" y="90" class="t-sans" font-size="14" fill="#A1A1AA">Local-first Android apps and</text>
+        <text x="20" y="110" class="t-sans" font-size="14" fill="#A1A1AA">Bluetooth hardware utilities.</text>
+      </g>
+      <g transform="translate(898, 54)">
+        <rect x="0" y="0" width="274" height="128" rx="12" fill="#111114" stroke="#27272A" stroke-width="1.2"/>
+        <circle cx="22" cy="27" r="4" fill="#F59E0B"/>
+        <text x="34" y="31.5" class="t-mono" font-size="12.5" font-weight="700" fill="#FAFAFA" letter-spacing="1.1">VISION &amp; SECURITY</text>
+        <text x="20" y="61" class="t-mono" font-size="12.5" font-weight="600" fill="#F59E0B">OpenCV · Scapy · Python</text>
+        <text x="20" y="90" class="t-sans" font-size="14" fill="#A1A1AA">Image analysis, signal tools,</text>
+        <text x="20" y="110" class="t-sans" font-size="14" fill="#A1A1AA">and network forensics.</text>
+      </g>
+</svg>

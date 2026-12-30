@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 46" width="100%" role="img" aria-label="Projects">
+  <style>.t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <rect x="1" y="1" width="1198" height="44" rx="12" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1.5"/>
+  <text x="28" y="28.5" class="t-mono" font-size="14" font-weight="700" fill="#09090B" letter-spacing="1.8">PROJECTS</text>
+</svg>

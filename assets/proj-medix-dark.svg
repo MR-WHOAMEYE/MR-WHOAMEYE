@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 212" width="100%" role="img" aria-label="MEDIX Hospital Platform — FULL-STACK · HEALTHCARE">
+  <style>
+    .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <rect x="1" y="1" width="538" height="210" rx="14" fill="#111114" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="1" y="1" width="538" height="4" rx="2" fill="#F59E0B" opacity="0.9"/>
+  <circle cx="30" cy="34" r="4.5" fill="#F59E0B"/>
+  <text x="44" y="39" class="t-mono" font-size="13.5" font-weight="700" fill="#F59E0B" letter-spacing="1.2">FULL-STACK · HEALTHCARE</text>
+  <text x="514" y="40" text-anchor="end" class="t-mono" font-size="17" font-weight="700" fill="#71717A">↗</text>
+
+  <text x="26" y="80" class="t-sans" font-size="26" font-weight="800" fill="#FAFAFA" letter-spacing="-0.4">MEDIX Hospital Platform</text>
+  <text x="26" y="112" class="t-sans" font-size="17" fill="#A1A1AA">Hospital operations web app with an interactive</text>
+  <text x="26" y="137" class="t-sans" font-size="17" fill="#A1A1AA">facility map, FastAPI backend, and MongoDB.</text>
+
+  <g transform="translate(26.0, 158)"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#18181C" stroke="#3F3F46" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#FAFAFA">React</text></g><g transform="translate(114.0, 158)"><rect x="0" y="0" width="104.4" height="32" rx="7" fill="#18181C" stroke="#3F3F46" stroke-width="1.2"/><text x="52.2" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#FAFAFA">Three.js</text></g><g transform="translate(228.4, 158)"><rect x="0" y="0" width="94.6" height="32" rx="7" fill="#18181C" stroke="#3F3F46" stroke-width="1.2"/><text x="47.3" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#FAFAFA">FastAPI</text></g><g transform="translate(333.0, 158)"><rect x="0" y="0" width="94.6" height="32" rx="7" fill="#18181C" stroke="#3F3F46" stroke-width="1.2"/><text x="47.3" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#FAFAFA">MongoDB</text></g>
+</svg>

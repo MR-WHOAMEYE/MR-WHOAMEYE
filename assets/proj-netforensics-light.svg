@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 212" width="100%" role="img" aria-label="NetForensics-RL — AI · NETWORK SECURITY">
+  <style>
+    .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <rect x="1" y="1" width="538" height="210" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <rect x="1" y="1" width="538" height="4" rx="2" fill="#059669" opacity="0.9"/>
+  <circle cx="30" cy="34" r="4.5" fill="#059669"/>
+  <text x="44" y="39" class="t-mono" font-size="13.5" font-weight="700" fill="#059669" letter-spacing="1.2">AI · NETWORK SECURITY</text>
+  <text x="514" y="40" text-anchor="end" class="t-mono" font-size="17" font-weight="700" fill="#71717A">↗</text>
+
+  <text x="26" y="80" class="t-sans" font-size="26" font-weight="800" fill="#09090B" letter-spacing="-0.4">NetForensics-RL</text>
+  <text x="26" y="112" class="t-sans" font-size="17" fill="#52525B">Network forensics RL environment built with</text>
+  <text x="26" y="137" class="t-sans" font-size="17" fill="#52525B">OpenEnv, Scapy, FastAPI, and Docker.</text>
+
+  <g transform="translate(26.0, 158)"><rect x="0" y="0" width="84.8" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="42.4" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Python</text></g><g transform="translate(120.8, 158)"><rect x="0" y="0" width="94.6" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="47.3" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">OpenEnv</text></g><g transform="translate(225.4, 158)"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Scapy</text></g><g transform="translate(313.4, 158)"><rect x="0" y="0" width="84.8" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="42.4" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Docker</text></g>
+</svg>

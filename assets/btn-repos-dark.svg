@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="Repositories (27)">
+  <style>.t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <rect x="1" y="1" width="246" height="42" rx="10" fill="#111114" stroke="#3F3F46" stroke-width="1.2"/>
+  <circle cx="22" cy="22" r="4.5" fill="#10B981"/>
+  <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="#FAFAFA" letter-spacing="1.1">REPOSITORIES</text>
+  <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="#71717A">27 ↗</text>
+</svg>
