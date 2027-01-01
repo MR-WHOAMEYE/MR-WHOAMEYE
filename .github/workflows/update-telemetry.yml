@@ -22,7 +22,7 @@ jobs:
 
       - name: Update Tech Stack, GitHub Activity, Contributions, and button SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GITHUB_USER: MR-WHOAMEYE
         run: python3 scripts/generate_telemetry.py
 
