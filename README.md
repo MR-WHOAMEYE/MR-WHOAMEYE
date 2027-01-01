@@ -27,29 +27,29 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-medix-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/proj-medix-light.svg" />
-      <img alt="MEDIX Hospital Platform — React, Three.js, FastAPI, MongoDB" src="./assets/proj-medix-dark.svg" width="410" />
+      <img alt="MEDIX Hospital Platform — React, Three.js, FastAPI, MongoDB" src="./assets/proj-medix-dark.svg" width="390" />
     </picture>
-  </a>
-  <a href="https://github.com/MR-WHOAMEYE/network-forensics-openenv">
+  </a>&emsp;<a href="https://github.com/MR-WHOAMEYE/network-forensics-openenv">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-netforensics-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/proj-netforensics-light.svg" />
-      <img alt="NetForensics-RL — Python, OpenEnv, Scapy, Docker" src="./assets/proj-netforensics-dark.svg" width="410" />
+      <img alt="NetForensics-RL — Python, OpenEnv, Scapy, Docker" src="./assets/proj-netforensics-dark.svg" width="390" />
     </picture>
   </a>
-  <br/>
+</p>
+
+<p align="center">
   <a href="https://github.com/MR-WHOAMEYE/MRI-Reconstruction-and-Analysis">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-mri-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/proj-mri-light.svg" />
-      <img alt="MRI Reconstruction and Analysis — Python, FastAPI, SciPy, OpenCV" src="./assets/proj-mri-dark.svg" width="410" />
+      <img alt="MRI Reconstruction and Analysis — Python, FastAPI, SciPy, OpenCV" src="./assets/proj-mri-dark.svg" width="390" />
     </picture>
-  </a>
-  <a href="https://github.com/MR-WHOAMEYE/noise-buds-air-pro-6">
+  </a>&emsp;<a href="https://github.com/MR-WHOAMEYE/noise-buds-air-pro-6">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-noisebuds-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/proj-noisebuds-light.svg" />
-      <img alt="Noise Buds Battery Monitor — Kotlin, Jetpack Compose, BLE, Room" src="./assets/proj-noisebuds-dark.svg" width="410" />
+      <img alt="Noise Buds Battery Monitor — Kotlin, Jetpack Compose, BLE, Room" src="./assets/proj-noisebuds-dark.svg" width="390" />
     </picture>
   </a>
 </p>

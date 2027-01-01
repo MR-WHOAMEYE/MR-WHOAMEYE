@@ -269,109 +269,53 @@ def build_count_frames(target, num_frames=30):
     return vals
 
 
-def build_count_frames(target, num_frames=30):
-    """Build strictly increasing integer frames from 0 to target (up to num_frames)."""
-    if target <= 0:
-        return [0]
-    if target < num_frames:
-        return list(range(0, target + 1))
-    vals = [0]
-    for k in range(1, num_frames - 1):
-        t = k / (num_frames - 1)
-        eased = 1.0 - ((1.0 - t) ** 2.2)
-        v = int(round(target * eased))
-        if v <= vals[-1]:
-            v = vals[-1] + 1
-        if v >= target:
-            v = target - 1
-        vals.append(v)
-    if vals[-1] != target:
-        vals.append(target)
-    return vals
+FADE_UP_KEYFRAMES = """    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }"""
+
+REDUCE_FADE_UP = "      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }"
+
+TELEMETRY_MOTION_CSS = """    .cnt-step { animation-name: cntStep; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: both; }
+    .cnt-final { animation: cntFinal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }"""
+
+TELEMETRY_KEYFRAMES = """    @keyframes cntStep {
+      0% { opacity: 0; transform: translateY(8px); }
+      20% { opacity: 1; transform: translateY(0px); }
+      80% { opacity: 1; transform: translateY(0px); }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @keyframes cntFinal {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }"""
+
+TELEMETRY_REDUCED_MOTION = """      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .cnt-step { animation: none !important; opacity: 0 !important; }
+      .cnt-final { animation: none !important; opacity: 1 !important; transform: none !important; }"""
 
 
-def build_count_frames(target, num_frames=30):
-    """Build strictly increasing integer frames from 0 to target (up to num_frames)."""
-    if target <= 0:
-        return [0]
-    if target < num_frames:
-        return list(range(0, target + 1))
-    vals = [0]
-    for k in range(1, num_frames - 1):
-        t = k / (num_frames - 1)
-        eased = 1.0 - ((1.0 - t) ** 2.2)
-        v = int(round(target * eased))
-        if v <= vals[-1]:
-            v = vals[-1] + 1
-        if v >= target:
-            v = target - 1
-        vals.append(v)
-    if vals[-1] != target:
-        vals.append(target)
-    return vals
-
-
-def build_count_frames(target, num_frames=30):
-    """Build strictly increasing integer frames from 0 to target (up to num_frames)."""
-    if target <= 0:
-        return [0]
-    if target < num_frames:
-        return list(range(0, target + 1))
-    vals = [0]
-    for k in range(1, num_frames - 1):
-        t = k / (num_frames - 1)
-        eased = 1.0 - ((1.0 - t) ** 2.2)
-        v = int(round(target * eased))
-        if v <= vals[-1]:
-            v = vals[-1] + 1
-        if v >= target:
-            v = target - 1
-        vals.append(v)
-    if vals[-1] != target:
-        vals.append(target)
-    return vals
-
-
-def build_count_frames(target, num_frames=30):
-    """Build strictly increasing integer frames from 0 to target (up to num_frames)."""
-    if target <= 0:
-        return [0]
-    if target < num_frames:
-        return list(range(0, target + 1))
-    vals = [0]
-    for k in range(1, num_frames - 1):
-        t = k / (num_frames - 1)
-        eased = 1.0 - ((1.0 - t) ** 2.2)
-        v = int(round(target * eased))
-        if v <= vals[-1]:
-            v = vals[-1] + 1
-        if v >= target:
-            v = target - 1
-        vals.append(v)
-    if vals[-1] != target:
-        vals.append(target)
-    return vals
-
-
-def build_count_frames(target, num_frames=30):
-    """Build strictly increasing integer frames from 0 to target (up to num_frames)."""
-    if target <= 0:
-        return [0]
-    if target < num_frames:
-        return list(range(0, target + 1))
-    vals = [0]
-    for k in range(1, num_frames - 1):
-        t = k / (num_frames - 1)
-        eased = 1.0 - ((1.0 - t) ** 2.2)
-        v = int(round(target * eased))
-        if v <= vals[-1]:
-            v = vals[-1] + 1
-        if v >= target:
-            v = target - 1
-        vals.append(v)
-    if vals[-1] != target:
-        vals.append(target)
-    return vals
+def build_style(extra_css="", extra_keyframes="", reduced_motion=None, fade_delay="", include_sans=True, include_num=False):
+    """Build the <style> payload shared by every generated SVG."""
+    parts = []
+    if include_sans:
+        parts.append(f"    .t-sans {{ font-family: {FONT_SANS}; }}")
+    parts.append(f"    .t-mono {{ font-family: {FONT_MONO}; }}")
+    if include_num:
+        parts.append(
+            f'    .t-num {{ font-family: {FONT_SANS}; font-variant-numeric: tabular-nums; '
+            f'font-feature-settings: "tnum" 1; }}'
+        )
+    parts.append(f"    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1){fade_delay} both; }}")
+    if extra_css:
+        parts.append(extra_css.rstrip())
+    parts.append(FADE_UP_KEYFRAMES)
+    if extra_keyframes:
+        parts.append(extra_keyframes.rstrip())
+    parts.append("    @media (prefers-reduced-motion: reduce) {")
+    parts.append(reduced_motion if reduced_motion is not None else REDUCE_FADE_UP)
+    parts.append("    }")
+    return "\n".join(parts)
 
 
 def render_stack_matrix(mode, verified_categories):
@@ -409,16 +353,7 @@ def render_stack_matrix(mode, verified_categories):
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 416" width="100%" role="img" aria-label="Tech Stack">
   <style>
-    .t-sans {{ font-family: {FONT_SANS}; }}
-    .t-mono {{ font-family: {FONT_MONO}; }}
-    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    @keyframes fadeUp {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .fade-up {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
+{build_style()}
   </style>
   <rect x="0" y="0" width="1200" height="416" fill="{t['bg']}"/>
   <rect x="1" y="1" width="1198" height="414" rx="16" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
@@ -509,31 +444,7 @@ def render_telemetry(mode, total_contribs, included_count, active_days, longest_
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 262" width="100%" role="img" aria-label="GitHub Activity: {total_contribs} contributions, {included_count} repositories, {active_days} active days, {longest_streak} day streak">
   <defs>{''.join(kpi_clips)}</defs>
   <style>
-    .t-sans {{ font-family: {FONT_SANS}; }}
-    .t-mono {{ font-family: {FONT_MONO}; }}
-    .t-num {{ font-family: {FONT_SANS}; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }}
-    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .cnt-step {{ animation-name: cntStep; animation-timing-function: linear; animation-iteration-count: 1; animation-fill-mode: both; }}
-    .cnt-final {{ animation: cntFinal 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    @keyframes fadeUp {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @keyframes cntStep {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      20% {{ opacity: 1; transform: translateY(0px); }}
-      80% {{ opacity: 1; transform: translateY(0px); }}
-      100% {{ opacity: 0; transform: translateY(-8px); }}
-    }}
-    @keyframes cntFinal {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .fade-up {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-      .cnt-step {{ animation: none !important; opacity: 0 !important; }}
-      .cnt-final {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
+{build_style(extra_css=TELEMETRY_MOTION_CSS, extra_keyframes=TELEMETRY_KEYFRAMES, reduced_motion=TELEMETRY_REDUCED_MOTION, include_num=True)}
   </style>
   <rect x="0" y="0" width="1200" height="262" fill="{t['bg']}"/>
   <rect x="1" y="1" width="1198" height="260" rx="16" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
@@ -556,6 +467,24 @@ def render_contributions(mode, weeks, total_contribs, active_days):
     heights = [3, 14, 26, 40, 56]
     recent_weeks = weeks[-52:]
     glow_rgba = "rgba(245,158,11,0.58)" if mode == "dark" else "rgba(217,119,6,0.45)"
+    motion_css = """    .bar-grow { animation: barGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .bar-glow { animation: peakGlow 3.8s ease-in-out 2.0s infinite; }"""
+    keyframes = f"""    @keyframes barGrow {{
+      0% {{ opacity: 0; transform: scaleY(0.05); }}
+      20% {{ opacity: 1; }}
+      100% {{ opacity: 1; transform: scaleY(1); }}
+    }}
+    @keyframes peakGlow {{
+      0%, 100% {{ filter: drop-shadow(0 0 0px rgba(0,0,0,0)); opacity: 1; }}
+      50% {{ filter: drop-shadow(0 0 6px {glow_rgba}); opacity: 0.92; }}
+    }}"""
+    reduced_motion = "      .fade-up, .bar-grow, .bar-glow { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }"
+    style = build_style(
+        extra_css=motion_css,
+        extra_keyframes=keyframes,
+        reduced_motion=reduced_motion,
+        include_sans=False,
+    )
     prisms = []
     for r in range(7):
         for c, wk in enumerate(recent_weeks):
@@ -592,26 +521,7 @@ def render_contributions(mode, weeks, total_contribs, active_days):
     ]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 274" width="100%" role="img" aria-label="Contributions: {total_contribs} public contributions across {active_days} active days in the past year">
   <style>
-    .t-mono {{ font-family: {FONT_MONO}; }}
-    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .bar-grow {{ animation: barGrow 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .bar-glow {{ animation: peakGlow 3.8s ease-in-out 2.0s infinite; }}
-    @keyframes fadeUp {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @keyframes barGrow {{
-      0% {{ opacity: 0; transform: scaleY(0.05); }}
-      20% {{ opacity: 1; }}
-      100% {{ opacity: 1; transform: scaleY(1); }}
-    }}
-    @keyframes peakGlow {{
-      0%, 100% {{ filter: drop-shadow(0 0 0px rgba(0,0,0,0)); opacity: 1; }}
-      50% {{ filter: drop-shadow(0 0 6px {glow_rgba}); opacity: 0.92; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .fade-up, .bar-grow, .bar-glow {{ animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }}
-    }}
+{style}
   </style>
   <rect x="0" y="0" width="1200" height="274" fill="{t['bg']}"/>
   <rect x="1" y="1" width="1198" height="272" rx="16" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
@@ -628,50 +538,21 @@ def render_contributions(mode, weeks, total_contribs, active_days):
 </svg>"""
 
 
-def render_repos_button(mode, included_count):
+def render_activity_button(mode, label, value, dot_key, delay):
+    """Render a small pill button showing a live count (repositories, stars)."""
     t = THEMES[mode]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="Repositories ({included_count})">
+    aria_label = f"{label.title()} ({value})"
+    style = build_style(fade_delay=f" {delay}s", include_sans=False)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="{aria_label}">
   <style>
-    .t-mono {{ font-family: {FONT_MONO}; }}
-    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }}
-    @keyframes fadeUp {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .fade-up {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
+{style}
   </style>
   <rect x="0" y="0" width="248" height="44" fill="{t['bg']}"/>
   <rect x="1" y="1" width="246" height="42" rx="10" fill="{t['surface']}" stroke="{t['border_strong']}" stroke-width="1.2"/>
   <g class="fade-up">
-    <circle cx="22" cy="22" r="4.5" fill="{t['accent2']}"/>
-    <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="{t['text']}" letter-spacing="1.1">REPOSITORIES</text>
-    <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="{t['text_dim']}">{included_count} ↗</text>
-  </g>
-</svg>"""
-
-
-def render_stars_button(mode, starred_count):
-    t = THEMES[mode]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="Starred ({starred_count})">
-  <style>
-    .t-mono {{ font-family: {FONT_MONO}; }}
-    .fade-up {{ animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }}
-    @keyframes fadeUp {{
-      0% {{ opacity: 0; transform: translateY(8px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .fade-up {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
-    }}
-  </style>
-  <rect x="0" y="0" width="248" height="44" fill="{t['bg']}"/>
-  <rect x="1" y="1" width="246" height="42" rx="10" fill="{t['surface']}" stroke="{t['border_strong']}" stroke-width="1.2"/>
-  <g class="fade-up">
-    <circle cx="22" cy="22" r="4.5" fill="{t['text']}"/>
-    <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="{t['text']}" letter-spacing="1.1">STARRED</text>
-    <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="{t['text_dim']}">{starred_count} ↗</text>
+    <circle cx="22" cy="22" r="4.5" fill="{t[dot_key]}"/>
+    <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="{t['text']}" letter-spacing="1.1">{label}</text>
+    <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="{t['text_dim']}">{value} ↗</text>
   </g>
 </svg>"""
 
@@ -746,10 +627,10 @@ def main():
             render_contributions(mode, weeks, total_contribs, active_days), encoding="utf-8"
         )
         (ASSETS_DIR / f"btn-repos-{mode}.svg").write_text(
-            render_repos_button(mode, included_count), encoding="utf-8"
+            render_activity_button(mode, "REPOSITORIES", included_count, "accent2", 0.16), encoding="utf-8"
         )
         (ASSETS_DIR / f"btn-stars-{mode}.svg").write_text(
-            render_stars_button(mode, starred_count), encoding="utf-8"
+            render_activity_button(mode, "STARRED", starred_count, "text", 0.24), encoding="utf-8"
         )
     print(f"Updated SVGs for {USERNAME} ({included_count} repos, {total_contribs} contributions).")
 
