@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 44" width="248" height="44" role="img" aria-label="Starred (17)">
-  <style>.t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <style>
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0" y="0" width="248" height="44" fill="#FAFAFA"/>
   <rect x="1" y="1" width="246" height="42" rx="10" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="1.2"/>
-  <circle cx="22" cy="22" r="4.5" fill="#09090B"/>
-  <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="#09090B" letter-spacing="1.1">STARRED</text>
-  <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="#71717A">17 ↗</text>
+  <g class="fade-up">
+    <circle cx="22" cy="22" r="4.5" fill="#09090B"/>
+    <text x="36" y="26.5" class="t-mono" font-size="13" font-weight="700" fill="#09090B" letter-spacing="1.1">STARRED</text>
+    <text x="230" y="26.5" text-anchor="end" class="t-mono" font-size="11.5" fill="#71717A">17 ↗</text>
+  </g>
 </svg>

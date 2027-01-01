@@ -1,5 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 46" width="100%" role="img" aria-label="Projects">
-  <style>.t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <style>
+    .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0" y="0" width="1200" height="46" fill="#09090B"/>
   <rect x="1" y="1" width="1198" height="44" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5"/>
-  <text x="28" y="28.5" class="t-mono" font-size="14" font-weight="700" fill="#FAFAFA" letter-spacing="1.8">PROJECTS</text>
+  <g class="fade-up" style="animation-delay:0.04s">
+    <text x="28" y="28.5" class="t-mono" font-size="14" font-weight="700" fill="#FAFAFA" letter-spacing="1.8">PROJECTS</text>
+  </g>
 </svg>

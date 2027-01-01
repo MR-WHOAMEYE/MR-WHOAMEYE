@@ -2,16 +2,27 @@
   <style>
     .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
   </style>
+  <rect x="0" y="0" width="540" height="212" fill="#FAFAFA"/>
   <rect x="1" y="1" width="538" height="210" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
   <rect x="1" y="1" width="538" height="4" rx="2" fill="#09090B" opacity="0.9"/>
-  <circle cx="30" cy="34" r="4.5" fill="#09090B"/>
-  <text x="44" y="39" class="t-mono" font-size="13.5" font-weight="700" fill="#09090B" letter-spacing="1.2">ANDROID · BLUETOOTH LE</text>
-  <text x="514" y="40" text-anchor="end" class="t-mono" font-size="17" font-weight="700" fill="#71717A">↗</text>
-
-  <text x="26" y="80" class="t-sans" font-size="26" font-weight="800" fill="#09090B" letter-spacing="-0.4">Noise Buds Battery Monitor</text>
-  <text x="26" y="112" class="t-sans" font-size="17" fill="#52525B">Monochrome Android app that reads earbud and</text>
-  <text x="26" y="137" class="t-sans" font-size="17" fill="#52525B">case battery levels over BLE fully on-device.</text>
-
-  <g transform="translate(26.0, 158)"><rect x="0" y="0" width="84.8" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="42.4" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Kotlin</text></g><g transform="translate(120.8, 158)"><rect x="0" y="0" width="94.6" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="47.3" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Compose</text></g><g transform="translate(225.4, 158)"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">BLE</text></g><g transform="translate(313.4, 158)"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Room</text></g>
+  <g class="fade-up" style="animation-delay:0.32s">
+    <circle cx="30" cy="34" r="4.5" fill="#09090B"/>
+    <text x="44" y="39" class="t-mono" font-size="13.5" font-weight="700" fill="#09090B" letter-spacing="1.2">ANDROID · BLUETOOTH LE</text>
+    <text x="514" y="40" text-anchor="end" class="t-mono" font-size="17" font-weight="700" fill="#71717A">↗</text>
+  </g>
+  <g class="fade-up" style="animation-delay:0.4s">
+    <text x="26" y="80" class="t-sans" font-size="26" font-weight="800" fill="#09090B" letter-spacing="-0.4">Noise Buds Battery Monitor</text>
+    <text x="26" y="112" class="t-sans" font-size="17" fill="#52525B">Monochrome Android app that reads earbud and</text>
+    <text x="26" y="137" class="t-sans" font-size="17" fill="#52525B">case battery levels over BLE fully on-device.</text>
+  </g>
+  <g transform="translate(26.0, 158)"><g class="fade-up" style="animation-delay:0.48s"><rect x="0" y="0" width="84.8" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="42.4" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Kotlin</text></g></g><g transform="translate(120.8, 158)"><g class="fade-up" style="animation-delay:0.56s"><rect x="0" y="0" width="94.6" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="47.3" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Compose</text></g></g><g transform="translate(225.4, 158)"><g class="fade-up" style="animation-delay:0.64s"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">BLE</text></g></g><g transform="translate(313.4, 158)"><g class="fade-up" style="animation-delay:0.72s"><rect x="0" y="0" width="78.0" height="32" rx="7" fill="#F4F4F5" stroke="#D4D4D8" stroke-width="1.2"/><text x="39.0" y="21" text-anchor="middle" class="t-mono" font-size="14" font-weight="600" fill="#09090B">Room</text></g></g>
 </svg>

@@ -1,30 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 216" width="100%" role="img" aria-label="What I Work On: Backend and Systems, Applied AI and ML, Web and Android">
-  <style>.t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; } .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }</style>
+  <style>
+    .t-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <rect x="0" y="0" width="1200" height="216" fill="#FAFAFA"/>
   <rect x="1" y="1" width="1198" height="214" rx="16" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1.5"/>
-  <text x="28" y="34" class="t-mono" font-size="14" font-weight="700" fill="#09090B" letter-spacing="1.8">WHAT I WORK ON</text>
+  <g class="fade-up" style="animation-delay:0.04s">
+    <text x="28" y="34" class="t-mono" font-size="14" font-weight="700" fill="#09090B" letter-spacing="1.8">WHAT I WORK ON</text>
+  </g>
   
       <g transform="translate(28, 54)">
         <rect x="0" y="0" width="368" height="142" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2"/>
         <rect x="0" y="0" width="368" height="3" rx="1.5" fill="#D97706" opacity="0.85"/>
-        <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#D97706" letter-spacing="1.4">BACKEND &amp; SYSTEMS</text>
-        <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I write Python and C tools, REST APIs,</text>
-        <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">and local utilities that stay fast,</text>
-        <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">clean, and easy to maintain.</text>
+        <g class="fade-up" style="animation-delay:0.08s">
+          <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#D97706" letter-spacing="1.4">BACKEND &amp; SYSTEMS</text>
+          <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I write Python and C tools, REST APIs,</text>
+          <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">and local utilities that stay fast,</text>
+          <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">clean, and easy to maintain.</text>
+        </g>
       </g>
       <g transform="translate(416, 54)">
         <rect x="0" y="0" width="368" height="142" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2"/>
         <rect x="0" y="0" width="368" height="3" rx="1.5" fill="#059669" opacity="0.85"/>
-        <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.4">APPLIED AI &amp; ML</text>
-        <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I build LLM agents, vision pipelines,</text>
-        <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">and signal-processing tools using</text>
-        <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">Python and modern ML libraries.</text>
+        <g class="fade-up" style="animation-delay:0.16s">
+          <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.4">APPLIED AI &amp; ML</text>
+          <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I build LLM agents, vision pipelines,</text>
+          <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">and signal-processing tools using</text>
+          <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">Python and modern ML libraries.</text>
+        </g>
       </g>
       <g transform="translate(804, 54)">
         <rect x="0" y="0" width="368" height="142" rx="12" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2"/>
         <rect x="0" y="0" width="368" height="3" rx="1.5" fill="#09090B" opacity="0.85"/>
-        <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#09090B" letter-spacing="1.4">WEB &amp; ANDROID</text>
-        <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I build responsive React and TypeScript</text>
-        <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">web apps alongside native Kotlin</text>
-        <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">Android apps with clean UIs.</text>
+        <g class="fade-up" style="animation-delay:0.24s">
+          <text x="22" y="34" class="t-mono" font-size="13" font-weight="700" fill="#09090B" letter-spacing="1.4">WEB &amp; ANDROID</text>
+          <text x="22" y="66" class="t-sans" font-size="15.5" fill="#52525B">I build responsive React and TypeScript</text>
+          <text x="22" y="90" class="t-sans" font-size="15.5" fill="#52525B">web apps alongside native Kotlin</text>
+          <text x="22" y="114" class="t-sans" font-size="15.5" fill="#52525B">Android apps with clean UIs.</text>
+        </g>
       </g>
 </svg>

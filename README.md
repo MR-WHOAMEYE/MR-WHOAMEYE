@@ -22,50 +22,37 @@
   <img alt="Projects" src="./assets/projects-header-dark.svg" width="100%" />
 </picture>
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MR-WHOAMEYE/medix-all_in_one_hospital-platform">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-medix-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/proj-medix-light.svg" />
-          <img alt="MEDIX Hospital Platform — React, Three.js, FastAPI, MongoDB" src="./assets/proj-medix-dark.svg" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MR-WHOAMEYE/network-forensics-openenv">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-netforensics-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/proj-netforensics-light.svg" />
-          <img alt="NetForensics-RL — Python, OpenEnv, Scapy, Docker" src="./assets/proj-netforensics-dark.svg" width="100%" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MR-WHOAMEYE/MRI-Reconstruction-and-Analysis">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-mri-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/proj-mri-light.svg" />
-          <img alt="MRI Reconstruction and Analysis — Python, FastAPI, SciPy, OpenCV" src="./assets/proj-mri-dark.svg" width="100%" />
-        </picture>
-      </a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/MR-WHOAMEYE/noise-buds-air-pro-6">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-noisebuds-dark.svg" />
-          <source media="(prefers-color-scheme: light)" srcset="./assets/proj-noisebuds-light.svg" />
-          <img alt="Noise Buds Battery Monitor — Kotlin, Jetpack Compose, BLE, Room" src="./assets/proj-noisebuds-dark.svg" width="100%" />
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
-
-<br/>
+<p align="center">
+  <a href="https://github.com/MR-WHOAMEYE/medix-all_in_one_hospital-platform">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-medix-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-medix-light.svg" />
+      <img alt="MEDIX Hospital Platform — React, Three.js, FastAPI, MongoDB" src="./assets/proj-medix-dark.svg" width="410" />
+    </picture>
+  </a>
+  <a href="https://github.com/MR-WHOAMEYE/network-forensics-openenv">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-netforensics-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-netforensics-light.svg" />
+      <img alt="NetForensics-RL — Python, OpenEnv, Scapy, Docker" src="./assets/proj-netforensics-dark.svg" width="410" />
+    </picture>
+  </a>
+  <br/>
+  <a href="https://github.com/MR-WHOAMEYE/MRI-Reconstruction-and-Analysis">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-mri-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-mri-light.svg" />
+      <img alt="MRI Reconstruction and Analysis — Python, FastAPI, SciPy, OpenCV" src="./assets/proj-mri-dark.svg" width="410" />
+    </picture>
+  </a>
+  <a href="https://github.com/MR-WHOAMEYE/noise-buds-air-pro-6">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/proj-noisebuds-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/proj-noisebuds-light.svg" />
+      <img alt="Noise Buds Battery Monitor — Kotlin, Jetpack Compose, BLE, Room" src="./assets/proj-noisebuds-dark.svg" width="410" />
+    </picture>
+  </a>
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-matrix-dark.svg" />
@@ -105,13 +92,15 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/btn-github-light.svg" />
     <img alt="GitHub Profile" src="./assets/btn-github-dark.svg" width="236" />
   </picture>
-</a>&nbsp;&nbsp;<a href="https://github.com/MR-WHOAMEYE?tab=repositories">
+</a>
+<a href="https://github.com/MR-WHOAMEYE?tab=repositories">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-repos-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/btn-repos-light.svg" />
     <img alt="Repositories" src="./assets/btn-repos-dark.svg" width="236" />
   </picture>
-</a>&nbsp;&nbsp;<a href="https://github.com/MR-WHOAMEYE?tab=stars">
+</a>
+<a href="https://github.com/MR-WHOAMEYE?tab=stars">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/btn-stars-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/btn-stars-light.svg" />
