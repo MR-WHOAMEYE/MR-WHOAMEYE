@@ -9,11 +9,15 @@ import os
 import re
 import urllib.request
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USER", "MR-WHOAMEYE")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+README_PATH = Path(__file__).resolve().parent.parent / "README.md"
+CONTRIB_START = "<!-- contributions:start -->"
+CONTRIB_END = "<!-- contributions:end -->"
 
 ACADEMIC_NAME_PATTERNS = [
     r"^[A-Z]{2,4}\d{3,4}(?:[-_].*)?$",   # Course codes (e.g., CSA0471, DSA0503)
@@ -538,6 +542,76 @@ def render_contributions(mode, weeks, total_contribs, active_days):
 </svg>"""
 
 
+def build_month_breakdown(all_days):
+    """Summarise contribution days by month for the README breakdown table."""
+    months = {}
+    for day in sorted(all_days, key=lambda d: d["date"]):
+        key = day["date"][:7]
+        entry = months.setdefault(key, {"total": 0, "active": 0, "best": 0, "best_date": ""})
+        count = day["contributionCount"]
+        entry["total"] += count
+        if count > 0:
+            entry["active"] += 1
+        if count > entry["best"]:
+            entry["best"] = count
+            entry["best_date"] = day["date"]
+    rows = []
+    for key in sorted(months):
+        label = datetime.strptime(key, "%Y-%m").strftime("%b %Y")
+        entry = months[key]
+        rows.append((label, entry["total"], entry["active"], entry["best"], entry["best_date"]))
+    return rows
+
+
+def format_short_date(iso_date):
+    dt = datetime.strptime(iso_date, "%Y-%m-%d")
+    return f"{dt.strftime('%b')} {dt.day}"
+
+
+def render_contributions_details(month_rows, total_contribs, active_days, longest_streak):
+    """Render the collapsible contribution breakdown shown under the heatmap."""
+    lines = [
+        '<div align="left">',
+        "<details>",
+        f"<summary><strong>Contribution breakdown</strong> — {total_contribs} contributions · {active_days} active days · {longest_streak}-day longest streak</summary>",
+        "<table>",
+        "<thead>",
+        "<tr><th align=\"left\">Month</th><th align=\"right\">Contributions</th><th align=\"right\">Active days</th><th align=\"left\">Best day</th></tr>",
+        "</thead>",
+        "<tbody>",
+    ]
+    for label, total, active, best, best_date in month_rows:
+        best_label = f"{best} ({format_short_date(best_date)})" if best > 0 else "—"
+        lines.append(
+            f"<tr><td align=\"left\">{label}</td><td align=\"right\">{total}</td>"
+            f"<td align=\"right\">{active}</td><td align=\"left\">{best_label}</td></tr>"
+        )
+    best_overall = max(month_rows, key=lambda row: row[3], default=None)
+    total_best = f"<strong>{best_overall[3]} ({format_short_date(best_overall[4])})</strong>" if best_overall and best_overall[3] > 0 else "—"
+    lines.append(
+        f"<tr><td align=\"left\"><strong>Total</strong></td><td align=\"right\"><strong>{total_contribs}</strong></td>"
+        f"<td align=\"right\"><strong>{active_days}</strong></td><td align=\"left\">{total_best}</td></tr>"
+    )
+    lines.extend(["</tbody>", "</table>", "</details>", "</div>"])
+    return "\n".join(lines)
+
+
+def update_readme_contributions(section):
+    """Replace the contribution breakdown between the README markers."""
+    if not README_PATH.exists():
+        return False
+    text = README_PATH.read_text(encoding="utf-8")
+    pattern = re.compile(rf"{re.escape(CONTRIB_START)}.*?{re.escape(CONTRIB_END)}", re.DOTALL)
+    if not pattern.search(text):
+        return False
+    replacement = f"{CONTRIB_START}\n{section}\n{CONTRIB_END}"
+    updated = pattern.sub(lambda _: replacement, text, count=1)
+    if updated != text:
+        README_PATH.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def render_activity_button(mode, label, value, dot_key, delay):
     """Render a small pill button showing a live count (repositories, stars)."""
     t = THEMES[mode]
@@ -632,7 +706,13 @@ def main():
         (ASSETS_DIR / f"btn-stars-{mode}.svg").write_text(
             render_activity_button(mode, "STARRED", starred_count, "text", 0.24), encoding="utf-8"
         )
-    print(f"Updated SVGs for {USERNAME} ({included_count} repos, {total_contribs} contributions).")
+
+    month_rows = build_month_breakdown(all_days)
+    readme_updated = update_readme_contributions(
+        render_contributions_details(month_rows, total_contribs, active_days, longest)
+    )
+    suffix = " Contribution breakdown refreshed in README." if readme_updated else ""
+    print(f"Updated SVGs for {USERNAME} ({included_count} repos, {total_contribs} contributions).{suffix}")
 
 
 if __name__ == "__main__":
